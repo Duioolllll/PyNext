@@ -35,7 +35,10 @@ ENV PATH="/opt/venv/bin:${PATH}" \
     PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
 # Immutable runtime: package installers and their vendored dependencies are
 # unnecessary here. Install application dependencies in the build stage.
-RUN python -m pip uninstall -y pip \
+RUN apt-get update \
+    && apt-get upgrade -y \
+    && rm -rf /var/lib/apt/lists/* \
+    && python -m pip uninstall -y pip setuptools \
     && rm -rf /usr/local/lib/python3.13/ensurepip \
     && groupadd --gid 10001 pynext \
     && useradd --uid 10001 --gid 10001 --no-create-home pynext
